@@ -1820,3 +1820,15 @@ El proyecto incluye:
 
 ---
 
+_**User**_
+
+la data de forecast todavia no sale correctamente de esta api, no se muestra, dice unavailable
+
+---
+
+_**Assistant**_
+
+
+
+---
+

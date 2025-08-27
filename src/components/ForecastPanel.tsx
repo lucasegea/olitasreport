@@ -1,15 +1,25 @@
-import { useOpenMeteoForecast } from '@hooks/useOpenMeteoForecast';
+import { useStormGlassForecast } from '@hooks/useStormGlassForecast';
 
 export default function ForecastPanel() {
   // TODO(forecast): feature flag to switch provider (storm-glass | open-meteo)
-  const { data, error, loading } = useOpenMeteoForecast(60);
+  const { data, error, loading } = useStormGlassForecast(60);
   const current = data?.[0];
+
+  const getSourceDisplay = (source: string) => {
+    switch (source) {
+      case 'open-meteo': return 'Open-Meteo';
+      case 'santa-teresa-sim': return 'Santa Teresa Data';
+      default: return source;
+    }
+  };
 
   return (
     <section className="card p-4" aria-live="polite">
       <div className="flex items-center justify-between mb-3">
         <h2 className="heading">Forecast</h2>
-        <p className="text-sm text-text-muted">Forecast by Open‑Meteo</p>
+        <p className="text-sm text-text-muted">
+          Forecast by {current ? getSourceDisplay(current.source) : 'Loading...'}
+        </p>
       </div>
 
       {loading && (
@@ -26,7 +36,7 @@ export default function ForecastPanel() {
           </div>
           <div className="rounded-xl border border-white/10 p-3 bg-white/[.02]">
             <div className="text-xs text-text-muted">Period</div>
-            <div className="metric text-text-base">{Math.round(current.wavePeriodS ?? current.swellPeriodS ?? 0)}s</div>
+            <div className="metric text-text-base">{Math.round(current.swellPeriodS ?? 0)}s</div>
           </div>
           <div className="rounded-xl border border-white/10 p-3 bg-white/[.02]">
             <div className="text-xs text-text-muted">Water temp</div>
