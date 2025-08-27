@@ -1,0 +1,40 @@
+:root {
+  --radius: 12px;
+  --shadow: 0 10px 20px rgba(0,0,0,.06), 0 6px 6px rgba(0,0,0,.08);
+  --accent-cyan: 56 189 248; /* #38BDF8 */
+  --accent-violet: 167 139 250; /* #A78BFA */
+  --accent-green: 52 211 153; /* #34D399 */
+  --accent-amber: 251 191 36; /* #FBBF24 */
+}
+
+.elevate {
+  box-shadow: var(--shadow);
+}
+
+.glass {
+  background: linear-gradient(to bottom right, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(6px);
+}
+
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: "";
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg,
+    rgba(var(--accent-cyan),0.25),
+    rgba(var(--accent-violet),0.20),
+    rgba(var(--accent-green),0.18));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+
