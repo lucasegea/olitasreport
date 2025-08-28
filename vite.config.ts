@@ -4,6 +4,7 @@ import path from 'path';
 
 export default defineConfig({
   plugins: [react()],
+  publicDir: 'public', // Serve files from public folder
   resolve: {
     alias: {
       '@components': path.resolve(__dirname, 'src/components'),

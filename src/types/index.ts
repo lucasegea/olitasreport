@@ -22,7 +22,7 @@ export type ForecastPoint = {
   windSpeedMs?: number;
   windDirDeg?: number;
   waterTempC?: number;
-  source: 'open-meteo' | 'storm-glass';
+  source: 'open-meteo-marine' | 'open-meteo-weather' | 'demo-santa-teresa' | 'windguru-santa-teresa' | 'surfline-santa-teresa';
 };
 
 // Extended marine forecast shape for Storm Glass integration

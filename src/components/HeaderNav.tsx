@@ -4,9 +4,11 @@ type Props = {
   cameras: Camera[];
   activeCameraId: string;
   onSelect: (camera: Camera) => void;
+  onToggleTheme: () => void;
+  isDark: boolean;
 };
 
-export default function HeaderNav({ cameras, activeCameraId, onSelect }: Props) {
+export default function HeaderNav({ cameras, activeCameraId, onSelect, onToggleTheme, isDark }: Props) {
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-bg/70 backdrop-blur">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -26,6 +28,18 @@ export default function HeaderNav({ cameras, activeCameraId, onSelect }: Props) 
             ))}
           </ul>
         </nav>
+        <button
+          className="ml-4 btn-neo"
+          onClick={onToggleTheme}
+          aria-label={isDark ? 'Activar modo claro' : 'Activar modo oscuro'}
+          title={isDark ? 'Modo claro' : 'Modo oscuro'}
+        >
+          {isDark ? (
+            <span role="img" aria-label="Sol">🌞</span>
+          ) : (
+            <span role="img" aria-label="Luna">🌙</span>
+          )}
+        </button>
       </div>
     </header>
   );

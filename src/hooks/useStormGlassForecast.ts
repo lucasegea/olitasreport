@@ -6,21 +6,30 @@ export function useStormGlassForecast(refreshMinutes = 60) {
   const [data, setData] = useState<ForecastPoint[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [source, setSource] = useState<string>('');
 
   useEffect(() => {
     let mounted = true;
     const provider = new SantaTeresaProvider();
     const load = async () => {
       setLoading(true);
+      setError(null);
       try {
         const hours = await provider.getHourly({ lat: 9.6477, lon: -85.1670 }, 24);
         if (!mounted) return;
-        setData(hours);
-        setError(null);
+        
+        if (hours.length > 0) {
+          setData(hours);
+          setSource(hours[0].source);
+          setError(null);
+        } else {
+          setError('No forecast data available');
+          setData(null);
+        }
       } catch (e: any) {
         console.error('Forecast fetch failed:', e);
         if (!mounted) return;
-        setError('Forecast unavailable');
+        setError(e.message || 'Forecast unavailable');
         setData(null);
       } finally {
         if (mounted) setLoading(false);
@@ -34,7 +43,7 @@ export function useStormGlassForecast(refreshMinutes = 60) {
     };
   }, [refreshMinutes]);
 
-  return { data, error, loading } as const;
+  return { data, error, loading, source } as const;
 }
 
 
